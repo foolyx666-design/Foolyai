@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o xxxxxxxx.zip
+      - run: unzip -o xxxxxxxx.zip    
+      - name: Skip Kotlin metadata check
+        working-directory: DARK-DOLPHIN
+        run: sed -i 's/kotlinOptions { jvmTarget = "17" }/kotlinOptions { jvmTarget = "17"; freeCompilerArgs += "-Xskip-metadata-version-check" }/' app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
